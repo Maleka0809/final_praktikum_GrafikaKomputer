@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_BikiniBottom/Scenes/Sandy_Day.unity
+    guid: 659d84c593d624f49be58010d70ee970
+  - enabled: 1
+    path: Assets/_BikiniBottom/Scenes/Sandy_Night.unity
+    guid: f9d60778f69d97d4a8a79ee9c3687e64
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
