@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -33,6 +34,8 @@ public class DayNightController : MonoBehaviour
 
     private float blend = 0f; // 0 = Pagi, 1 = Malam
     private Material runtimeSkybox;
+    private bool hasAppliedNightLightsState = false;
+    private bool lastNightLightsState = false;
 
     [SerializeField, HideInInspector] private Material cachedSkyboxAsset;
     [SerializeField, HideInInspector] private bool hasCachedOriginalSkybox = false;
@@ -57,7 +60,9 @@ public class DayNightController : MonoBehaviour
         }
 
         blend = isNight ? 1f : 0f;
+        hasAppliedNightLightsState = false;
         ApplyLighting(blend);
+        DynamicGI.UpdateEnvironment();
     }
 
     void OnDestroy()
@@ -156,6 +161,7 @@ public class DayNightController : MonoBehaviour
 
         isNight = night;
         blend = night ? 1f : 0f;
+        hasAppliedNightLightsState = false;
         ApplyLighting(blend);
 
         DynamicGI.UpdateEnvironment();
@@ -218,6 +224,8 @@ public class DayNightController : MonoBehaviour
             );
         }
 
+        RenderSettings.ambientMode = AmbientMode.Skybox;
+        RenderSettings.fog = false;
         RenderSettings.ambientIntensity = Mathf.Lerp(dayAmbientIntensity, nightAmbientIntensity, t);
         RenderSettings.reflectionIntensity = Mathf.Lerp(1f, 0.25f, t);
 
@@ -245,12 +253,52 @@ public class DayNightController : MonoBehaviour
             }
         }
 
+        bool turnOn = t > 0.5f;
         if (nightLights != null)
         {
-            bool turnOn = t > 0.5f;
             foreach (Light l in nightLights)
             {
                 if (l != null) l.enabled = turnOn;
+            }
+        }
+
+        if (!hasAppliedNightLightsState || lastNightLightsState != turnOn)
+        {
+            hasAppliedNightLightsState = true;
+            lastNightLightsState = turnOn;
+            SyncSandyLights(turnOn);
+        }
+    }
+
+    void SyncSandyLights(bool turnOn)
+    {
+        var refs = FindFirstObjectByType<BikiniBottom.TreedomeRefs>();
+        if (refs != null)
+        {
+            if (refs.gardenSwitch != null)
+                refs.gardenSwitch.SetState(turnOn);
+
+            if (refs.nightAccents != null)
+                refs.nightAccents.SetActive(turnOn);
+
+            foreach (var sw in refs.GetComponentsInChildren<BikiniBottom.LightSwitch>(true))
+            {
+                if (sw != null && sw != refs.gardenSwitch)
+                    sw.SetState(turnOn);
+            }
+
+            foreach (Transform tr in refs.GetComponentsInChildren<Transform>(true))
+            {
+                if (tr != null && tr.name == "LampuMalam_JellyfishFields")
+                    tr.gameObject.SetActive(turnOn);
+            }
+        }
+        else
+        {
+            var switches = FindObjectsByType<BikiniBottom.LightSwitch>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var sw in switches)
+            {
+                if (sw != null) sw.SetState(turnOn);
             }
         }
     }

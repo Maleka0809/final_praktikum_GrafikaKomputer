@@ -1,0 +1,13 @@
+Aset pihak ketiga (CC-BY-4.0, wajib mencantumkan kredit):
+
+1. JF_Sign.fbx / T_JF_Sign.png
+   This work is based on "TSCP - Jellyfish Fields Sign" (https://sketchfab.com/3d-models/tscp-jellyfish-fields-sign-b7360755691a4962814e0ac2fb6c7684)
+   by SMF Features Developed From Cheryl Hill (https://sketchfab.com/cherylhill28) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+2. JF_Jellyfish.fbx / T_JF_Jellyfish.png
+   This work is based on "Jellyfish - Spongebob bfbbr" (https://sketchfab.com/3d-models/jellyfish-spongebob-bfbbr-08812895b2314344bf4535e284ee7ac2)
+   by romyblox (https://sketchfab.com/romyblox) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Aset lain di folder ini (karang, anemon, bulu babi, rumput, bunga, bukit bertingkat) dibuat dari nol
+oleh Blender/build_jellyfish_fields.py. Referensi gaya: "Jellyfish Fields - Houdini" oleh Ethan Clark
+(https://ethanclarkart.artstation.com/projects/2qKEqe) dan karang/rumput project tim.
