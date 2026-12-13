@@ -87,7 +87,9 @@ namespace Unity.Splines.Examples
                     return m_Mesh;
 
                 m_Mesh = new Mesh();
-                GetComponent<MeshRenderer>().sharedMaterial = Resources.Load<Material>("Road");
+                var meshRenderer = GetComponent<MeshRenderer>();
+                if (meshRenderer != null && meshRenderer.sharedMaterial == null)
+                    meshRenderer.sharedMaterial = Resources.Load<Material>("Road");
                 return m_Mesh;
             }
         }
